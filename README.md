@@ -1,6 +1,26 @@
 ﻿
 # SauceDemo - NUnit + Selenium
 
+## Lab 7 — Khai thác AI chuyên sâu trong quy trình kiểm thử
+
+Mở rộng trực tiếp từ repo Lab 6 trên project chung `SauceDemo.Tests` cho tính năng **Thêm sản phẩm vào giỏ hàng và thanh toán (Checkout)** trên `https://www.saucedemo.com/`, bảo toàn nguyên vẹn 20 ca test Lab 1–6 và bộ kiểm tra tĩnh `Checks/Lab5Checks.csproj`. Xem toàn bộ báo cáo A–E, bảng phân loại test case và checklist 6 điểm tại [docs/lab7.md](docs/lab7.md).
+
+- **Phần A — Prompt 4 thành phần & sinh bộ test case (20%)**: Dùng prompt đủ 4 thành phần (*Vai trò · Ngữ cảnh framework · Yêu cầu rõ · Định dạng bảng*) sinh 18 ca gồm Happy Path, Boundary, Negative ([part-a-ai-raw.md](docs/evidence/lab7/part-a-ai-raw.md), [ảnh hội thoại Phần A](screenshots/lab7-ai-part-a-prompt.png)).
+- **Phần B — Chọn lọc & thẩm định test case (15%)**: Đối chiếu trực tiếp trên DOM thật ([dom-verify.txt](docs/evidence/lab7/dom-verify.txt)) → phân loại **13 GIỮ · 1 SỬA (`TC_CART_05`) · 4 BỎ (`TC_CHK_06`, `TC_CHK_07`, `TC_CHK_12`, `TC_CHK_13`)** kèm giải thích chi tiết lý do loại từng ca.
+- **Phần C — Sinh code chuẩn framework & Checklist 6 điểm (25%)**: Dán kèm 4 file mẫu cho AI sinh bản nháp ([part-c-ai-raw.md](docs/evidence/lab7/part-c-ai-raw.md)), thẩm định và hoàn thiện [CartPage.cs](SauceDemo.Tests/Pages/CartPage.cs) (`Checkout()`), Page Object mới [CheckoutPage.cs](SauceDemo.Tests/Pages/CheckoutPage.cs) và [CheckoutTests.cs](SauceDemo.Tests/Tests/CheckoutTests.cs) (`5` ca: `CompleteOrderWithBackpack`, 3 ca `CheckoutMissingRequiredField`, `CheckoutAcceptsAlphanumericPostalCode`). Đã đánh dấu checklist 6 điểm và giải thích từng khối code giữ lại trong [docs/lab7.md](docs/lab7.md).
+- **Phần D — Debug có AI (25%)**: Tạo lỗi thật `By.Id("finish-order")` → thu `[ERROR]` & stack trace tại `CheckoutPage.HoanTat()` → tự phán đoán dựa trên URL `/checkout-step-two.html` và [ảnh trình duyệt lỗi](docs/evidence/lab7/screenshots/debug-before-browser.png) → hỏi AI sau khi che mật khẩu thành `***MASKED***` ([part-d-ai-raw.md](docs/evidence/lab7/part-d-ai-raw.md)) → sửa về `By.Id("finish")` và chạy lại xanh (`1/1 PASS`, `2801ms`). Ảnh minh chứng: [Trước khi sửa (FAIL)](screenshots/lab7-debug-before.png), [Sau khi sửa (PASS)](screenshots/lab7-debug-after.png), [Hội thoại Debug AI](screenshots/lab7-ai-part-d-debug.png).
+- **Phần E — Thẩm định & bắt AI sai (15%)**: Chỉ ra các lỗi thật từ AI gồm `Assert.AreEqual` (API NUnit 3 lỗi thời gây lỗi CS0117 trên NUnit 4.3.2), tự tạo `new ChromeDriver()`, thiếu wait (`_driver.FindElement`), rò rỉ `By` vào test khi chưa dán mẫu ([part-e-ai-raw.md](docs/evidence/lab7/part-e-ai-raw.md)), cùng lỗi race condition đặt `Wait.Until` sai chỗ trong bản nháp Phần C và 4 ca không tồn tại trên SauceDemo ở Phần A ([ảnh bắt lỗi AI](screenshots/lab7-ai-part-e-error.png)).
+- **Kết quả kiểm chứng thực tế (Chrome 158 headless, 23/11/2026)**: `dotnet build` **0 Warning / 0 Error** ([build.log](docs/evidence/lab7/build.log)); toàn bộ suite **25 / 25 PASS** ([lab7-full.log](docs/evidence/lab7/lab7-full.log), [lab7-full.trx](docs/evidence/lab7/lab7-full.trx), [ảnh kết quả 25/25 PASS](screenshots/lab7-part-c-tests.png)); `Checks/Lab5Checks.csproj -- --require-evidence` **PASS**. Xem mục lục chứng cứ tại [docs/evidence/lab7/README.md](docs/evidence/lab7/README.md).
+
+### Chạy Lab 7
+
+```powershell
+dotnet build SauceDemo.Tests/SauceDemo.Tests.csproj
+dotnet test SauceDemo.Tests/SauceDemo.Tests.csproj --filter "Category=Checkout"
+dotnet test SauceDemo.Tests/SauceDemo.Tests.csproj --logger "trx;LogFileName=lab7-full.trx" --results-directory docs/evidence/lab7
+dotnet run --project Checks/Lab5Checks.csproj -- --require-evidence
+```
+
 ## Lab 6 — Test Runner, báo cáo, logging & chạy song song
 
 Nâng cấp trực tiếp từ Lab 5 trên project chung `SauceDemo.Tests` (giữ nguyên POM Lab 4, dữ liệu `Data/users.json` Lab 5, không thêm Checkout và không thêm dependency NuGet ngoài). Xem đầy đủ bảng Kịch bản kiểm thử, đối chiếu nhận xét giảng viên và thẩm định AI tại [docs/lab6.md](docs/lab6.md).

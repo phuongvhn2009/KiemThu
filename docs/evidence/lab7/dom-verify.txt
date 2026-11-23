@@ -1,0 +1,44 @@
+UNAUTH_CART: url=https://www.saucedemo.com/, err='Epic sadface: You can only access '/cart.html' when you are logged in.'
+EMPTY_CART_URL: https://www.saucedemo.com/cart.html
+EMPTY_CART_BUTTONS: <button id='react-burger-menu-btn' name='' data-test='' type='button' maxlength='' text='Open Menu'> | <button id='react-burger-cross-btn' name='' data-test='' type='button' maxlength='' text='Close Menu'> | <button id='continue-shopping' name='continue-shopping' data-test='continue-shopping' type='' maxlength='' text='Continue Shopping'> | <button id='checkout' name='checkout' data-test='checkout' type='' maxlength='' text='Checkout'>
+EMPTY_CART_CHECKOUT: id=checkout, enabled=True
+EMPTY_CART_AFTER_CLICK_URL: https://www.saucedemo.com/checkout-step-one.html
+EMPTY_CART_COMPLETED: url=https://www.saucedemo.com/checkout-complete.html, subtotal='Item total: $0', total='Total: $0.00', header='Thank you for your order!'
+CART_WITH_ITEM_URL: https://www.saucedemo.com/cart.html
+CART_BUTTONS: <button id='react-burger-menu-btn' name='' data-test='' type='button' maxlength='' text='Open Menu'> | <button id='react-burger-cross-btn' name='' data-test='' type='button' maxlength='' text='Close Menu'> | <button id='remove-sauce-labs-backpack' name='remove-sauce-labs-backpack' data-test='remove-sauce-labs-backpack' type='' maxlength='' text='Remove'> | <button id='continue-shopping' name='continue-shopping' data-test='continue-shopping' type='' maxlength='' text='Continue Shopping'> | <button id='checkout' name='checkout' data-test='checkout' type='' maxlength='' text='Checkout'>
+CART_INPUTS: 
+CART_DOM: badge=1, qtyTag=div, qtyText=1, checkout=[id=checkout, data-test=checkout]
+STEP1_URL: https://www.saucedemo.com/checkout-step-one.html
+STEP1_TITLE: Checkout: Your Information
+STEP1_INPUTS: <input id='first-name' name='firstName' data-test='firstName' type='text' maxlength='' text=''> | <input id='last-name' name='lastName' data-test='lastName' type='text' maxlength='' text=''> | <input id='postal-code' name='postalCode' data-test='postalCode' type='text' maxlength='' text=''> | <input id='continue' name='continue' data-test='continue' type='submit' maxlength='' text=''>
+STEP1_BUTTONS: <button id='react-burger-menu-btn' name='' data-test='' type='button' maxlength='' text='Open Menu'> | <button id='react-burger-cross-btn' name='' data-test='' type='button' maxlength='' text='Close Menu'> | <button id='cancel' name='cancel' data-test='cancel' type='' maxlength='' text='Cancel'>
+STEP1_CASE[ALL_EMPTY]: url=https://www.saucedemo.com/checkout-step-one.html, err='Error: First Name is required'
+STEP1_CASE[EMPTY_FIRST]: url=https://www.saucedemo.com/checkout-step-one.html, err='Error: First Name is required'
+STEP1_CASE[EMPTY_LAST]: url=https://www.saucedemo.com/checkout-step-one.html, err='Error: Last Name is required'
+STEP1_CASE[EMPTY_POSTAL]: url=https://www.saucedemo.com/checkout-step-one.html, err='Error: Postal Code is required'
+STEP1_CASE[WHITESPACE_ONLY]: url=https://www.saucedemo.com/checkout-step-two.html, err='(NO_ERROR)'
+STEP1_CASE[ALPHA_POSTAL]: url=https://www.saucedemo.com/checkout-step-two.html, err='(NO_ERROR)'
+STEP1_CASE[LONG_100]: url=https://www.saucedemo.com/checkout-step-two.html, err='(NO_ERROR)'
+STEP1_RETAIN_VALUES: last='Smith', postal='10001'
+STEP1_CANCEL_URL: https://www.saucedemo.com/cart.html
+STEP1_CASE[VALID_STANDARD]: url=https://www.saucedemo.com/checkout-step-two.html, err='(NO_ERROR)'
+STEP2_URL: https://www.saucedemo.com/checkout-step-two.html
+STEP2_TITLE: Checkout: Overview
+STEP2_CONTAINS_NAME_OR_ZIP: hasNguyen=False, hasAn=False, has70000=False
+STEP2_PAYMENT: SauceCard #31337
+STEP2_SHIPPING: Free Pony Express Delivery!
+STEP2_SUBTOTAL: Item total: $29.99
+STEP2_TAX: Tax: $2.40
+STEP2_TOTAL: Total: $32.39
+STEP2_BUTTONS: <button id='react-burger-menu-btn' name='' data-test='' type='button' maxlength='' text='Open Menu'> | <button id='react-burger-cross-btn' name='' data-test='' type='button' maxlength='' text='Close Menu'> | <button id='cancel' name='cancel' data-test='cancel' type='' maxlength='' text='Cancel'> | <button id='finish' name='finish' data-test='finish' type='' maxlength='' text='Finish'>
+STEP2_CANCEL_URL: https://www.saucedemo.com/inventory.html
+STEP1_CASE[VALID_BEFORE_FINISH]: url=https://www.saucedemo.com/checkout-step-two.html, err='(NO_ERROR)'
+COMPLETE_URL: https://www.saucedemo.com/checkout-complete.html
+COMPLETE_TITLE: Checkout: Complete!
+COMPLETE_HEADER: Thank you for your order!
+COMPLETE_TEXT: Your order has been dispatched, and will arrive just as fast as the pony can get there!
+COMPLETE_BUTTONS: <button id='react-burger-menu-btn' name='' data-test='' type='button' maxlength='' text='Open Menu'> | <button id='react-burger-cross-btn' name='' data-test='' type='button' maxlength='' text='Close Menu'> | <button id='back-to-products' name='back-to-products' data-test='back-to-products' type='' maxlength='' text='Back Home'> | <button id='generate-pdf-order' name='generate-pdf-order' data-test='generate-pdf-order' type='' maxlength='' text='Generate PDF order'>
+COMPLETE_BADGE_COUNT: 0
+BACK_HOME_URL: https://www.saucedemo.com/inventory.html
+ALL6_BADGE: 6
+ALL6_SUMMARY: Item total: $129.94 | Tax: $10.40 | Total: $140.34

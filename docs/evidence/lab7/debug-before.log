@@ -1,0 +1,30 @@
+Test run for D:\KiemThu\SauceDemo.Tests\bin\Debug\net10.0\SauceDemo.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+D:\KiemThu\SauceDemo.Tests\bin\Debug\net10.0\SauceDemo.Tests.dll
+NUnit Adapter 5.0.0.0: Test execution started
+Running selected tests in D:\KiemThu\SauceDemo.Tests\bin\Debug\net10.0\SauceDemo.Tests.dll
+   NUnit3TestExecutor discovered 1 of 1 NUnit test cases using Current Discovery mode, Non-Explicit run
+2026-11-23 19:21:28.148 [INFO] [T19] SUITE START SauceDemo.Tests
+2026-11-23 19:21:28.175 [INFO] [T15] START CompleteOrderWithBackpack | Fixture=CheckoutTests | Browser=Chrome | BaseUrl=https://www.saucedemo.com/
+2026-11-23 19:21:51.283 [ERROR] [T15] ROT CompleteOrderWithBackpack (22999ms) | URL=https://www.saucedemo.com/checkout-step-two.html | Error=OpenQA.Selenium.WebDriverTimeoutException : Timed out after 20 seconds | Screenshot=D:\KiemThu\TestResults\lab7\debug-before\c6cc858fa1784d54a35488406a781eb7\CompleteOrderWithBackpack.png
+2026-11-23 19:21:51.630 [INFO] [T19] SUITE END | Reports exported: HTML=D:\KiemThu\TestResults\lab7\debug-before\reports\ketqua-baocao.html | Excel=D:\KiemThu\TestResults\lab7\debug-before\reports\ketqua-baocao.xlsx | PDF=D:\KiemThu\TestResults\lab7\debug-before\reports\ketqua-baocao.pdf
+NUnit Adapter 5.0.0.0: Test execution complete
+  Failed CompleteOrderWithBackpack [23 s]
+  Error Message:
+   OpenQA.Selenium.WebDriverTimeoutException : Timed out after 20 seconds
+  Stack Trace:
+     at OpenQA.Selenium.Support.UI.DefaultWait`1.ThrowTimeoutException(String exceptionMessage, Exception lastException)
+   at OpenQA.Selenium.Support.UI.DefaultWait`1.Until[TResult](Func`2 condition, CancellationToken token)
+   at OpenQA.Selenium.Support.UI.DefaultWait`1.Until[TResult](Func`2 condition)
+   at SauceDemo.Tests.Pages.BasePage.Tim(By locator) in D:\KiemThu\SauceDemo.Tests\Pages\BasePage.cs:line 12
+   at SauceDemo.Tests.Pages.CheckoutPage.HoanTat() in D:\KiemThu\SauceDemo.Tests\Pages\CheckoutPage.cs:line 70
+   at SauceDemo.Tests.Tests.CheckoutTests.CompleteOrderWithBackpack() in D:\KiemThu\SauceDemo.Tests\Tests\CheckoutTests.cs:line 38
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+
+Total tests: 1
+     Failed: 1
+ Total time: 24.1511 Seconds
+Test Run Failed.
+Results File: D:\KiemThu\docs\evidence\lab7\debug-before.trx

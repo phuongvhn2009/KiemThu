@@ -1,0 +1,18 @@
+Test run for D:\KiemThu\SauceDemo.Tests\bin\Debug\net10.0\SauceDemo.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+D:\KiemThu\SauceDemo.Tests\bin\Debug\net10.0\SauceDemo.Tests.dll
+NUnit Adapter 5.0.0.0: Test execution started
+Running selected tests in D:\KiemThu\SauceDemo.Tests\bin\Debug\net10.0\SauceDemo.Tests.dll
+   NUnit3TestExecutor discovered 1 of 1 NUnit test cases using Current Discovery mode, Non-Explicit run
+2026-11-23 19:22:53.932 [INFO] [T18] SUITE START SauceDemo.Tests
+2026-11-23 19:22:53.958 [INFO] [T15] START CompleteOrderWithBackpack | Fixture=CheckoutTests | Browser=Chrome | BaseUrl=https://www.saucedemo.com/
+2026-11-23 19:22:56.747 [INFO] [T15] OK CompleteOrderWithBackpack (2801ms) | URL=https://www.saucedemo.com/inventory.html
+2026-11-23 19:22:57.015 [INFO] [T18] SUITE END | Reports exported: HTML=D:\KiemThu\TestResults\lab7\debug-after\reports\ketqua-baocao.html | Excel=D:\KiemThu\TestResults\lab7\debug-after\reports\ketqua-baocao.xlsx | PDF=D:\KiemThu\TestResults\lab7\debug-after\reports\ketqua-baocao.pdf
+NUnit Adapter 5.0.0.0: Test execution complete
+  Passed CompleteOrderWithBackpack [3 s]
+
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 3.7196 Seconds
+Results File: D:\KiemThu\docs\evidence\lab7\debug-after.trx
