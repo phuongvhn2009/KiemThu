@@ -1,0 +1,6 @@
+Test run for D:\KiemThu\SauceDemo.Tests\bin\Debug\net10.0\SauceDemo.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+  Skipped DynamicLoadingWithoutWait [< 1 ms]
+Results File: D:\KiemThu\docs\evidence\lab7\lab7-full.trx
+
+Passed!  - Failed:     0, Passed:    25, Skipped:     0, Total:    25, Duration: 1 m 2 s - SauceDemo.Tests.dll (net10.0)
