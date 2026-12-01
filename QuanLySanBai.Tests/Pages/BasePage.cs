@@ -33,6 +33,16 @@ public abstract class BasePage
         return el?.Text.Trim() ?? "";
     }
 
+    public void DangXuat()
+    {
+        var toggle = Tim(By.CssSelector("header .dropdown-toggle"));
+        toggle.Click();
+        var logoutBtn = Tim(By.CssSelector("form[action='/Account/Logout'] button[type='submit']"));
+        logoutBtn.Click();
+        ChoTrangSanSang();
+        Wait.Until(d => !DaDangNhap());
+    }
+
     public string LayThongBaoThanhCong() => DocAlert(By.CssSelector(".alert-success"));
     public string LayThongBaoLoiChung() => DocAlert(By.CssSelector(".alert-danger"));
     public string LayThongBaoCanhBao() => DocAlert(By.CssSelector(".alert-warning"));

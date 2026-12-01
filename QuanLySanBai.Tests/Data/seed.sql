@@ -45,6 +45,34 @@ CREATE TABLE IF NOT EXISTS ProtectedRouteCases (
     IsActive INTEGER NOT NULL DEFAULT 1 CHECK (IsActive IN (0, 1))
 );
 
+CREATE TABLE IF NOT EXISTS RegisterPhoneCases (
+    Id       INTEGER PRIMARY KEY AUTOINCREMENT,
+    Phone    TEXT    NOT NULL,
+    GhiChu   TEXT    NOT NULL,
+    IsActive INTEGER NOT NULL DEFAULT 1 CHECK (IsActive IN (0, 1))
+);
+
+CREATE TABLE IF NOT EXISTS RegisterEmailCases (
+    Id       INTEGER PRIMARY KEY AUTOINCREMENT,
+    Email    TEXT    NOT NULL,
+    GhiChu   TEXT    NOT NULL,
+    IsActive INTEGER NOT NULL DEFAULT 1 CHECK (IsActive IN (0, 1))
+);
+
+CREATE TABLE IF NOT EXISTS WalletInvalidCases (
+    Id       INTEGER PRIMARY KEY AUTOINCREMENT,
+    Amount   TEXT    NOT NULL,
+    GhiChu   TEXT    NOT NULL,
+    IsActive INTEGER NOT NULL DEFAULT 1 CHECK (IsActive IN (0, 1))
+);
+
+CREATE TABLE IF NOT EXISTS OpenRedirectCases (
+    Id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    ReturnUrl TEXT    NOT NULL,
+    GhiChu    TEXT    NOT NULL,
+    IsActive  INTEGER NOT NULL DEFAULT 1 CHECK (IsActive IN (0, 1))
+);
+
 INSERT INTO SearchSportCases (SportName, GhiChu)
 SELECT 'Bóng đá', 'Loc san theo mon Bong da'
 WHERE NOT EXISTS (SELECT 1 FROM SearchSportCases);
@@ -112,3 +140,55 @@ WHERE (SELECT COUNT(*) FROM ProtectedRouteCases) = 2;
 INSERT INTO ProtectedRouteCases (Path, GhiChu)
 SELECT '/Admin', 'Trang Quan tri yeu cau dang nhap'
 WHERE (SELECT COUNT(*) FROM ProtectedRouteCases) = 3;
+
+INSERT INTO RegisterPhoneCases (Phone, GhiChu)
+SELECT '091234567', 'SDT 9 so (thieu 1 so)'
+WHERE NOT EXISTS (SELECT 1 FROM RegisterPhoneCases);
+
+INSERT INTO RegisterPhoneCases (Phone, GhiChu)
+SELECT '09123456789', 'SDT 11 so (du 1 so)'
+WHERE (SELECT COUNT(*) FROM RegisterPhoneCases) = 1;
+
+INSERT INTO RegisterPhoneCases (Phone, GhiChu)
+SELECT '1912345678', 'SDT 10 so khong bat dau bang 0'
+WHERE (SELECT COUNT(*) FROM RegisterPhoneCases) = 2;
+
+INSERT INTO RegisterPhoneCases (Phone, GhiChu)
+SELECT '09123abcde', 'SDT chua ky tu chu'
+WHERE (SELECT COUNT(*) FROM RegisterPhoneCases) = 3;
+
+INSERT INTO RegisterEmailCases (Email, GhiChu)
+SELECT 'autotest@yahoo.com', 'Email domain yahoo.com'
+WHERE NOT EXISTS (SELECT 1 FROM RegisterEmailCases);
+
+INSERT INTO RegisterEmailCases (Email, GhiChu)
+SELECT 'autotest@outlook.com', 'Email domain outlook.com'
+WHERE (SELECT COUNT(*) FROM RegisterEmailCases) = 1;
+
+INSERT INTO RegisterEmailCases (Email, GhiChu)
+SELECT 'autotestgmail.com', 'Email thieu ky tu @'
+WHERE (SELECT COUNT(*) FROM RegisterEmailCases) = 2;
+
+INSERT INTO RegisterEmailCases (Email, GhiChu)
+SELECT 'test user@gmail.com', 'Email co khoang trang o giua'
+WHERE (SELECT COUNT(*) FROM RegisterEmailCases) = 3;
+
+INSERT INTO WalletInvalidCases (Amount, GhiChu)
+SELECT '0', 'Nap vi 0 dong'
+WHERE NOT EXISTS (SELECT 1 FROM WalletInvalidCases);
+
+INSERT INTO WalletInvalidCases (Amount, GhiChu)
+SELECT '500', 'Nap vi duoi 1.000 dong'
+WHERE (SELECT COUNT(*) FROM WalletInvalidCases) = 1;
+
+INSERT INTO WalletInvalidCases (Amount, GhiChu)
+SELECT '-1000', 'Nap vi so am'
+WHERE (SELECT COUNT(*) FROM WalletInvalidCases) = 2;
+
+INSERT INTO OpenRedirectCases (ReturnUrl, GhiChu)
+SELECT 'https://evil.example.com', 'ReturnUrl domain ngoai HTTPS'
+WHERE NOT EXISTS (SELECT 1 FROM OpenRedirectCases);
+
+INSERT INTO OpenRedirectCases (ReturnUrl, GhiChu)
+SELECT '//evil.example.com', 'ReturnUrl protocol-relative'
+WHERE (SELECT COUNT(*) FROM OpenRedirectCases) = 1;

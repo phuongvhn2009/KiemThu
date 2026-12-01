@@ -62,6 +62,32 @@ public abstract class BaseTest
 
     protected void SetActualResult(string summary) => _actualSummary = summary;
 
+    protected void RecordBug(
+        string bugId,
+        string title,
+        string severity,
+        string priority,
+        string stepsToReproduce,
+        string expected,
+        string actual)
+    {
+        var shot = ScreenshotHelper.Capture(Driver, TestReportCollector.ScreenshotDirectory, CurrentMaTc, bugId, "FAIL") ?? "";
+        if (!string.IsNullOrWhiteSpace(shot)) _stepScreenshots.Add(shot);
+
+        TestReportCollector.RecordBug(new BugRecord(
+            BugId: bugId,
+            MaTc: CurrentMaTc,
+            Title: title,
+            Severity: severity,
+            Priority: priority,
+            StepsToReproduce: stepsToReproduce,
+            Expected: expected,
+            Actual: actual,
+            Environment: $"{Config.Browser} | {Config.BaseUrl}",
+            ScreenshotPath: shot,
+            Status: "Open"));
+    }
+
     protected void TrackBookingForCleanup(long bookingId)
     {
         if (bookingId > 0 && !_trackedBookingIds.Contains(bookingId))

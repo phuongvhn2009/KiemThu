@@ -32,6 +32,22 @@ public static class DatabaseTestDataReader
         => Query("SELECT Path, GhiChu FROM ProtectedRouteCases WHERE IsActive = 1 ORDER BY Id",
             r => new ProtectedRouteCase(r.GetString(0), r.GetString(1)));
 
+    public static IReadOnlyList<RegisterPhoneCase> LoadRegisterPhoneCases()
+        => Query("SELECT Phone, GhiChu FROM RegisterPhoneCases WHERE IsActive = 1 ORDER BY Id",
+            r => new RegisterPhoneCase(r.GetString(0), r.GetString(1)));
+
+    public static IReadOnlyList<RegisterEmailCase> LoadRegisterEmailCases()
+        => Query("SELECT Email, GhiChu FROM RegisterEmailCases WHERE IsActive = 1 ORDER BY Id",
+            r => new RegisterEmailCase(r.GetString(0), r.GetString(1)));
+
+    public static IReadOnlyList<WalletInvalidCase> LoadWalletInvalidCases()
+        => Query("SELECT Amount, GhiChu FROM WalletInvalidCases WHERE IsActive = 1 ORDER BY Id",
+            r => new WalletInvalidCase(r.GetString(0), r.GetString(1)));
+
+    public static IReadOnlyList<OpenRedirectCase> LoadOpenRedirectCases()
+        => Query("SELECT ReturnUrl, GhiChu FROM OpenRedirectCases WHERE IsActive = 1 ORDER BY Id",
+            r => new OpenRedirectCase(r.GetString(0), r.GetString(1)));
+
     private static IReadOnlyList<T> Query<T>(string sql, Func<SqliteDataReader, T> map)
     {
         var dbPath = EnsureInitialized();
