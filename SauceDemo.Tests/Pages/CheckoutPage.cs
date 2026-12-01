@@ -1,81 +1,87 @@
+using System.Globalization;
 using OpenQA.Selenium;
 
 namespace SauceDemo.Tests.Pages;
 
-public class CheckoutPage(IWebDriver driver, int timeout) : BasePage(driver, timeout)
+public class CheckoutPage : BasePage
 {
-    private readonly By title = By.CssSelector("[data-test='title']");
     private readonly By firstName = By.Id("first-name");
     private readonly By lastName = By.Id("last-name");
     private readonly By postalCode = By.Id("postal-code");
     private readonly By continueButton = By.Id("continue");
     private readonly By cancelButton = By.Id("cancel");
-    private readonly By error = By.CssSelector("[data-test='error']");
-    private readonly By subtotal = By.CssSelector("[data-test='subtotal-label']");
+    private readonly By finishButton = By.Id("finish");
+    private readonly By backHomeButton = By.Id("back-to-products");
+    private readonly By errorMessage = By.CssSelector("[data-test='error']");
+    private readonly By itemTotal = By.CssSelector("[data-test='subtotal-label']");
     private readonly By tax = By.CssSelector("[data-test='tax-label']");
     private readonly By total = By.CssSelector("[data-test='total-label']");
-    private readonly By finishButton = By.Id("finish");
     private readonly By completeHeader = By.CssSelector("[data-test='complete-header']");
-    private readonly By completeText = By.CssSelector("[data-test='complete-text']");
-    private readonly By backHomeButton = By.Id("back-to-products");
+    private readonly By cartLink = By.CssSelector("[data-test='shopping-cart-link']");
+    private readonly By cartBadge = By.CssSelector("[data-test='shopping-cart-badge']");
 
-    public string Title => Tim(title).Text;
-    public string Subtotal => Tim(subtotal).Text;
-    public string Tax => Tim(tax).Text;
-    public string Total => Tim(total).Text;
-    public string TieuDeHoanTat => Tim(completeHeader).Text;
-    public string NoiDungHoanTat => Tim(completeText).Text;
-
-    public CheckoutPage NhapThongTin(string first, string last, string postal)
+    public CheckoutPage(IWebDriver driver, int timeoutSeconds = 30) : base(driver, timeoutSeconds)
     {
-        var firstInput = Tim(firstName);
-        firstInput.Clear();
-        if (first.Length > 0) firstInput.SendKeys(first);
-
-        var lastInput = Tim(lastName);
-        lastInput.Clear();
-        if (last.Length > 0) lastInput.SendKeys(last);
-
-        var postalInput = Tim(postalCode);
-        postalInput.Clear();
-        if (postal.Length > 0) postalInput.SendKeys(postal);
-
-        return this;
     }
 
-    public CheckoutPage TiepTuc()
+    public CheckoutPage DienThongTin(string ten, string ho, string maBuuChinh)
     {
+        Nhap(firstName, ten);
+        Nhap(lastName, ho);
+        Nhap(postalCode, maBuuChinh);
         Tim(continueButton).Click();
         return this;
     }
 
-    public CheckoutPage TiepTucDenTongQuan()
-    {
-        Tim(continueButton).Click();
-        Wait.Until(d => d.Url.EndsWith("/checkout-step-two.html", StringComparison.Ordinal));
-        return this;
-    }
+    public string LayThongBaoLoi() => Tim(errorMessage).Text;
 
-    public string LayThongBaoLoi() => Tim(error).Text;
-
-    public CartPage HuyTuThongTin()
+    public CartPage HuyBuocMot()
     {
+        Tim(firstName);
         Tim(cancelButton).Click();
-        Wait.Until(d => d.Url.EndsWith("/cart.html", StringComparison.Ordinal));
-        return new CartPage(Driver, Timeout);
+        ChoUrlKetThuc("/cart.html");
+        return new CartPage(Driver, TimeoutSeconds);
     }
+
+    public InventoryPage HuyBuocHai()
+    {
+        Tim(finishButton);
+        Tim(cancelButton).Click();
+        ChoUrlKetThuc("/inventory.html");
+        return new InventoryPage(Driver, TimeoutSeconds);
+    }
+
+    public decimal LayItemTotal() => DocSoTien(itemTotal);
+
+    public decimal LayTax() => DocSoTien(tax);
+
+    public decimal LayTotal() => DocSoTien(total);
 
     public CheckoutPage HoanTat()
     {
         Tim(finishButton).Click();
-        Wait.Until(d => d.Url.EndsWith("/checkout-complete.html", StringComparison.Ordinal));
+        ChoUrlKetThuc("/checkout-complete.html");
         return this;
     }
+
+    public string LayTieuDeHoanTat() => Tim(completeHeader).Text;
 
     public InventoryPage QuayVeTrangChu()
     {
         Tim(backHomeButton).Click();
-        Wait.Until(d => d.Url.EndsWith("/inventory.html", StringComparison.Ordinal));
-        return new InventoryPage(Driver, Timeout);
+        ChoUrlKetThuc("/inventory.html");
+        return new InventoryPage(Driver, TimeoutSeconds);
+    }
+
+    public int LaySoLuongBadge() => DocSoLuongBadge(cartLink, cartBadge);
+
+    private decimal DocSoTien(By locator)
+    {
+        var text = Tim(locator).Text;
+        var dollarIndex = text.IndexOf('$');
+        if (dollarIndex < 0)
+            throw new FormatException($"Khong tim thay ky tu '$' trong chuoi tien: '{text}'.");
+
+        return decimal.Parse(text[(dollarIndex + 1)..], CultureInfo.InvariantCulture);
     }
 }

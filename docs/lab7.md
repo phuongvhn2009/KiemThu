@@ -23,7 +23,7 @@ Mở rộng trực tiếp project chung [SauceDemo.Tests](../SauceDemo.Tests/Sau
 
 ### 2. Nguyên văn bộ 18 test case AI trả về
 
-*(Lưu bản gốc tại [part-a-ai-raw.md](evidence/lab7/part-a-ai-raw.md) — ảnh render transcript hội thoại tại [lab7-ai-part-a-prompt.png](../screenshots/lab7-ai-part-a-prompt.png)).*
+*(Ảnh render transcript hội thoại tại [lab7-ai-part-a-prompt.png](../screenshots/lab7/lab7-ai-part-a-prompt.png)).*
 
 | Mã TC | Nhóm | Tên kịch bản | Dữ liệu đầu vào | Kết quả mong đợi |
 | :--- | :--- | :--- | :--- | :--- |
@@ -133,7 +133,7 @@ Toàn bộ 18 đề xuất đã được đối chiếu trực tiếp bằng Sel
 - `dotnet build SauceDemo.Tests/SauceDemo.Tests.csproj --no-restore`: **0 Warning(s), 0 Error(s)** ([build.log](evidence/lab7/build.log)).
 - `dotnet test SauceDemo.Tests/SauceDemo.Tests.csproj --no-build`: **25 / 25 PASS, 0 Failed** (5 ca mới `CheckoutTests` + 20 ca Lab 1–6; [lab7-full.log](evidence/lab7/lab7-full.log), [lab7-full.trx](evidence/lab7/lab7-full.trx)).
 - `dotnet run --project Checks/Lab5Checks.csproj -- --require-evidence`: **PASS** (xác nhận giữ nguyên toàn bộ chuẩn Lab 5/6).
-- Ảnh minh chứng chạy toàn bộ suite: ![Kết quả Phần C](../screenshots/lab7-part-c-tests.png)
+- Ảnh minh chứng chạy toàn bộ suite: ![Kết quả Phần C](../screenshots/lab7/lab7-part-c-tests.png)
 
 ---
 
@@ -169,15 +169,15 @@ Trên [Pages/CheckoutPage.cs](../SauceDemo.Tests/Pages/CheckoutPage.cs), tạo l
 ### 4. Áp bản sửa & Ảnh trước / sau khi sửa
 
 - Sửa `finishButton = By.Id("finish");` trong `CheckoutPage.cs`, build và chạy lại → **1 / 1 PASS (2801ms)** (`URL=https://www.saucedemo.com/inventory.html`, [debug-after.log](evidence/lab7/debug-after.log)).
-- **Ảnh TRƯỚC khi sửa (FAIL + stack trace + ảnh trình duyệt lỗi):** [lab7-debug-before.png](../screenshots/lab7-debug-before.png)
-- **Ảnh SAU khi sửa (PASS):** [lab7-debug-after.png](../screenshots/lab7-debug-after.png)
-- **Ảnh hội thoại Debug cùng AI (đã che `***MASKED***`):** [lab7-ai-part-d-debug.png](../screenshots/lab7-ai-part-d-debug.png)
+- **Ảnh TRƯỚC khi sửa (FAIL + stack trace + ảnh trình duyệt lỗi):** [lab7-debug-before.png](../screenshots/lab7/lab7-debug-before.png)
+- **Ảnh SAU khi sửa (PASS):** [lab7-debug-after.png](../screenshots/lab7/lab7-debug-after.png)
+- **Ảnh hội thoại Debug cùng AI (đã che `***MASKED***`):** [lab7-ai-part-d-debug.png](../screenshots/lab7/lab7-ai-part-d-debug.png)
 
 ---
 
 ## Phần E — Thẩm định & bắt AI trả lời sai (15%)
 
-Trong quá trình thực hiện Lab 7, đã chủ động bắt và ghi nhận **nhiều lỗi thật từ đầu ra AI** (lưu nguyên văn tại [part-e-ai-raw.md](evidence/lab7/part-e-ai-raw.md) & ảnh minh họa tại [lab7-ai-part-e-error.png](../screenshots/lab7-ai-part-e-error.png)):
+Trong quá trình thực hiện Lab 7, đã chủ động bắt và ghi nhận **nhiều lỗi thật từ đầu ra AI** (ảnh minh họa tại [lab7-ai-part-e-error.png](../screenshots/lab7/lab7-ai-part-e-error.png)):
 
 | Nguồn phát sinh | Lỗi AI mắc phải | Vì sao sai & cách phát hiện |
 |---|---|---|

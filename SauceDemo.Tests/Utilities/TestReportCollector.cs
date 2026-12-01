@@ -2,12 +2,11 @@ using System.Collections.Concurrent;
 
 namespace SauceDemo.Tests.Utilities;
 
-public sealed record TestRunRecord(
+public record TestRunRecord(
     string TestName,
     string FixtureName,
     string Categories,
     string Scenario,
-    string Account,
     string Url,
     string Status,
     long DurationMs,
@@ -15,44 +14,37 @@ public sealed record TestRunRecord(
     string ScreenshotPath,
     DateTime FinishedAt);
 
-public sealed record ExportedReports(string HtmlPath, string ExcelPath, string PdfPath);
-
 public static class TestReportCollector
 {
-    private static readonly ConcurrentBag<TestRunRecord> Entries = new();
-    private static long startedAtTicks = DateTime.UtcNow.Ticks;
+    private static readonly ConcurrentBag<TestRunRecord> Records = new();
+    private static readonly object ExportLock = new();
 
-    public static int Count => Entries.Count;
+    public static int Count => Records.Count;
 
-    public static void Reset()
+    public static void Reset() => Records.Clear();
+
+    public static void Record(TestRunRecord record) => Records.Add(record);
+
+    public static (string HtmlPath, string ExcelPath, string PdfPath) ExportAll(
+        string reportDir, string browser, string baseUrl)
     {
-        Entries.Clear();
-        Interlocked.Exchange(ref startedAtTicks, DateTime.UtcNow.Ticks);
-    }
+        lock (ExportLock)
+        {
+            Directory.CreateDirectory(reportDir);
+            var ordered = Records
+                .OrderBy(r => r.FinishedAt)
+                .ThenBy(r => r.FixtureName, StringComparer.Ordinal)
+                .ThenBy(r => r.TestName, StringComparer.Ordinal)
+                .ToArray();
 
-    public static void Record(TestRunRecord entry) => Entries.Add(entry);
+            var htmlPath = Path.Combine(reportDir, "ketqua-baocao.html");
+            var excelPath = Path.Combine(reportDir, "ketqua-baocao.xlsx");
+            var pdfPath = Path.Combine(reportDir, "ketqua-baocao.pdf");
 
-    public static IReadOnlyList<TestRunRecord> Snapshot() =>
-        Entries.OrderBy(e => e.FixtureName, StringComparer.Ordinal)
-               .ThenBy(e => e.TestName, StringComparer.Ordinal)
-               .ToArray();
-
-    public static ExportedReports ExportAll(string outputDirectory, string browser, string baseUrl)
-    {
-        Directory.CreateDirectory(outputDirectory);
-        var rows = Snapshot();
-        var finishedAtUtc = DateTime.UtcNow;
-        var startedAtUtc = new DateTime(Interlocked.Read(ref startedAtTicks), DateTimeKind.Utc);
-        var wallSeconds = Math.Max(0.01, (finishedAtUtc - startedAtUtc).TotalSeconds);
-
-        var htmlPath = Path.Combine(outputDirectory, "ketqua-baocao.html");
-        var excelPath = Path.Combine(outputDirectory, "ketqua-baocao.xlsx");
-        var pdfPath = Path.Combine(outputDirectory, "ketqua-baocao.pdf");
-
-        HtmlReportWriter.Write(htmlPath, rows, browser, baseUrl, wallSeconds, finishedAtUtc);
-        ExcelReportWriter.Write(excelPath, rows, browser, baseUrl, wallSeconds, finishedAtUtc);
-        PdfReportWriter.Write(pdfPath, rows, browser, baseUrl, wallSeconds, finishedAtUtc);
-
-        return new ExportedReports(htmlPath, excelPath, pdfPath);
+            HtmlReportWriter.Write(htmlPath, ordered, browser, baseUrl);
+            ExcelReportWriter.Write(excelPath, ordered, browser, baseUrl);
+            PdfReportWriter.Write(pdfPath, ordered, browser, baseUrl);
+            return (htmlPath, excelPath, pdfPath);
+        }
     }
 }

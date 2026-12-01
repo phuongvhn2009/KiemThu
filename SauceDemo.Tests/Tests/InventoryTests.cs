@@ -6,29 +6,35 @@ namespace SauceDemo.Tests.Tests;
 [TestFixture, Category("Inventory")]
 public class InventoryTests : BaseTest
 {
-    [Test, Category("Smoke"), Description("Kich ban hien thi trang Inventory va thu thap 6 san pham")]
-    public void Products()
+    [Test, Category("Smoke"), Description("Kiem tra trang Inventory hien thi du 6 san pham co ten va gia")]
+    public void TrangSanPham_HienThiDu6SanPhamCoTenVaGia()
     {
-        var inventory = Login.DangNhap("standard_user", "secret_sauce");
-        Assert.That(inventory.DaHienThi(), Is.True);
-        Assert.That(inventory.Url, Does.EndWith("/inventory.html"));
-        var products = inventory.Products();
-        Assert.That(products, Has.Count.EqualTo(6));
-        foreach (var item in products)
+        var inventoryPage = LoginPage.DangNhap("standard_user", "secret_sauce");
+
+        Assert.That(inventoryPage.DaHienThi(), Is.True);
+        Assert.That(inventoryPage.Url, Does.EndWith("/inventory.html"));
+
+        var danhSach = inventoryPage.LayDanhSachSanPham();
+        Assert.That(danhSach, Has.Count.EqualTo(6));
+
+        foreach (var sp in danhSach)
         {
-            TestContext.Out.WriteLine($"{item.Name}: {item.Price}");
-            Assert.That(item.Name, Is.Not.Empty);
-            Assert.That(item.Price, Does.StartWith("$"));
+            TestContext.Out.WriteLine($"{sp.Ten}: {sp.Gia}");
+            Assert.That(sp.Ten, Is.Not.Empty);
+            Assert.That(sp.Gia, Does.StartWith("$"));
         }
-        Assert.That(products.Select(p => p.Name), Does.Contain("Sauce Labs Backpack"));
+
+        Assert.That(danhSach.Select(p => p.Ten), Does.Contain("Sauce Labs Backpack"));
     }
 
-    [Test, Description("Kich ban sap xep gia san pham tang dan (Price low to high)")]
-    public void PricesAscending()
+    [Test, Description("Sap xep gia san pham tang dan bang SelectElement va kiem tra thu tu")]
+    public void SapXepGiaTangDan_DanhSachGiaThucSuTangDan()
     {
-        var prices = Login.DangNhap("standard_user", "secret_sauce")
-            .SapXep("lohi").LayDanhSachGia();
+        var prices = LoginPage.DangNhap("standard_user", "secret_sauce")
+            .SapXep("lohi")
+            .LayDanhSachGia();
+
         Assert.That(prices, Has.Count.EqualTo(6));
-        Assert.That(prices, Is.Ordered.Ascending);
+        Assert.That(prices, Is.Ordered);
     }
 }

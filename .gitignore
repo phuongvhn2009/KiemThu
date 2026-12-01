@@ -1,7 +1,14 @@
 **/bin/
 **/obj/
+.vs/
 .idea/
+*.user
+*.suo
 *.DotSettings.user
 TestResults/
+*.trx
+*.log
 .artifacts/
+artifacts/
+reports/
 output/

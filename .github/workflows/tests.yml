@@ -1,26 +1,31 @@
 name: Tests
+
 on:
   push:
   pull_request:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   selenium:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      TEST_BROWSER: chrome
+      TEST_BROWSER: Chrome
       TEST_ARTIFACTS: ${{ github.workspace }}/TestResults/artifacts
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - run: dotnet test SauceDemo.Tests --logger "trx;LogFileName=tests.trx" --results-directory TestResults
+      - run: dotnet restore SauceDemo.Tests/SauceDemo.Tests.csproj
+      - run: dotnet build SauceDemo.Tests/SauceDemo.Tests.csproj --no-restore
+      - run: dotnet test SauceDemo.Tests/SauceDemo.Tests.csproj --no-build --logger "trx;LogFileName=tests.trx" --results-directory TestResults
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: test-evidence
+          name: test-results
           path: TestResults/

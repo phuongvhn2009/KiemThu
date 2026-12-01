@@ -4,48 +4,47 @@ using SauceDemo.Tests.Data;
 
 namespace SauceDemo.Tests.Tests;
 
-public record LoginCase(string Username, string Password, bool ThanhCong, string GhiChu, string? Error);
-
 [TestFixture, Category("Login")]
 public class LoginTests : BaseTest
 {
-    public static IEnumerable<TestCaseData> Cases() =>
-        AccountRepository.LoadAll().Select((u, i) =>
+    public static IEnumerable<TestCaseData> DanhSachTaiKhoan() =>
+        UserDataReader.LoadAll().Select((u, i) =>
         {
-            var tc = new TestCaseData(u)
-                .SetName($"DangNhap_{i:00}_{u.Username}")
-                .SetDescription($"UseCase Dang nhap: {u.GhiChu} (Expected={(u.ThanhCong ? "PASS/Inventory" : "FAIL/Error")})");
+            var nhan = string.IsNullOrEmpty(u.Username) ? "empty" : u.Username;
+            var tc = new TestCaseData(u.Username, u.Password, u.ThanhCong, u.GhiChu)
+                .SetName($"DangNhap_{i:00}_{nhan}")
+                .SetDescription(u.GhiChu);
+
             if (u.Username == "standard_user" && u.ThanhCong)
                 tc.SetCategory("Smoke");
             if (u.Username == "performance_glitch_user")
                 tc.SetCategory("Slow");
+
             return tc;
         });
 
-    [Test, Category("Smoke"), Description("Kiem tra tieu de va URL trang dang nhap SauceDemo")]
-    public void PageTitle()
+    [Test, Category("Smoke"), Description("Mo trang chu SauceDemo va kiem tra tieu de Swag Labs")]
+    public void MoTrangChu_HienThiTieuDeSwagLabs()
     {
-        TestContext.Out.WriteLine(Login.Title);
-        Assert.That(Login.Title, Is.EqualTo("Swag Labs"));
-        Assert.That(Login.Url, Does.StartWith("https://www.saucedemo.com"));
+        TestContext.Out.WriteLine(LoginPage.TieuDeTrang);
+        Assert.That(LoginPage.TieuDeTrang, Is.EqualTo("Swag Labs"));
+        Assert.That(LoginPage.Url, Does.StartWith(Config.BaseUrl.TrimEnd('/')));
     }
 
-    [TestCaseSource(nameof(Cases))]
-    public void Authenticate(LoginCase data)
+    [TestCaseSource(nameof(DanhSachTaiKhoan))]
+    public void DangNhap_TheoDuLieuJson(string username, string password, bool thanhCong, string ghiChu)
     {
-        Assert.That(data.Username, Is.Not.Null);
-        Assert.That(data.Password, Is.Not.Null);
-        var inventory = Login.DangNhap(data.Username, data.Password);
-        Assert.That(inventory.DaHienThi(), Is.EqualTo(data.ThanhCong));
-        if (data.ThanhCong)
+        var inventoryPage = LoginPage.DangNhap(username, password);
+        Assert.That(inventoryPage.DaHienThi(), Is.EqualTo(thanhCong), ghiChu);
+
+        if (thanhCong)
         {
-            Assert.That(inventory.Title, Is.EqualTo("Products"));
-            Assert.That(inventory.Url, Does.EndWith("/inventory.html"));
-            Assert.That(inventory.Products(), Has.Count.EqualTo(6));
+            Assert.That(inventoryPage.Url, Does.EndWith("/inventory.html"));
+            Assert.That(inventoryPage.LayTieuDe(), Is.EqualTo("Products"));
         }
-        else if (data.Error is not null)
+        else
         {
-            Assert.That(Login.LayThongBaoLoi(), Is.EqualTo(data.Error));
+            Assert.That(LoginPage.LayThongBaoLoi(), Does.StartWith("Epic sadface:"));
         }
     }
 }

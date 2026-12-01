@@ -26,7 +26,7 @@ Tạo nhánh `refactor/lab4-pom` từ main tại `7ae637d78f16a68c8c67d2de539c6e
 | Explicit riêng | 1 FAIL dự kiến, NoSuchElementException tại #finish, 9 giây |
 | Script đối chiếu | PASS: cùng mapping tên/outcome; đúng quy ước; hash data/config/framework không đổi |
 
-Xem [diff riêng phiên này](evidence/lab4/session-20261114/session-code.diff), [TRX trước](evidence/lab4/session-20261114/before.trx), [TRX sau](evidence/lab4/session-20261114/after.trx), [log kiểm tra](evidence/lab4/session-20261114/checks.log). Ảnh mới: [trước](../screenshots/lab4-20261114-before.png), [sau](../screenshots/lab4-20261114-after.png). Đây là ảnh browser hiển thị log nguyên văn và bảng đọc từ TRX thật, có source/hash; không phải terminal/Test Explorer. Có thêm ảnh browser thật do test DynamicLoading PASS và ca lỗi cố ý đính kèm trong thư mục kết quả.
+Xem [diff riêng phiên này](evidence/lab4/session-20261114/session-code.diff), [TRX trước](evidence/lab4/session-20261114/before.trx), [TRX sau](evidence/lab4/session-20261114/after.trx), [log kiểm tra](evidence/lab4/session-20261114/checks.log). Ảnh mới: [trước](../screenshots/lab4/lab4-20261114-before.png), [sau](../screenshots/lab4/lab4-20261114-after.png). Đây là ảnh browser hiển thị log nguyên văn và bảng đọc từ TRX thật, có source/hash; không phải terminal/Test Explorer. Có thêm ảnh browser thật do test DynamicLoading PASS và ca lỗi cố ý đính kèm trong thư mục kết quả.
 
 Chỗ chưa đúng của bản AI có sẵn: OpenCart trả void khiến test phải tự dựng CartPage, chưa theo quy tắc chuyển trang trả Page mới. Đã sửa cả Page và caller. Iframe còn lặp ID chuỗi dù đã có locator field; đã dùng Tim(frame). Assert trong LabPage và By trong test iframe đã được khắc phục trước phiên này, không nhận là lỗi mới sửa.
 
@@ -97,7 +97,7 @@ AI giúp tìm và sửa cấu trúc, nhưng code chạy xanh không tự chứng
 
 TRX của bộ thường lệ có 18 entry: 17 Passed và 1 NotExecuted cho Explicit; tổng executed do dotnet báo là 17. Script kiểm tra so sánh toàn bộ mapping tên–outcome trước/sau, kể cả Explicit chưa chạy. Số lượng giống nhau không thay thế việc đọc Assert, nên phạm vi bảo toàn hành vi đã nêu riêng ở trên.
 
-Ảnh trước/sau: screenshots/lab4-before.png và screenshots/lab4-after.png. Đây là ảnh browser chụp trang hiển thị nguyên văn log thực thi trước/sau, được ghi rõ ngay trên ảnh; không giả giao diện terminal/Test Explorer. Log/TRX gốc đi kèm để đối chiếu. File HTML và profile chụp ảnh chỉ ở .artifacts, không đưa vào Git.
+Ảnh trước/sau: screenshots/lab4/lab4-before.png và screenshots/lab4/lab4-after.png. Đây là ảnh browser chụp trang hiển thị nguyên văn log thực thi trước/sau, được ghi rõ ngay trên ảnh; không giả giao diện terminal/Test Explorer. Log/TRX gốc đi kèm để đối chiếu. File HTML và profile chụp ảnh chỉ ở .artifacts, không đưa vào Git.
 
 ### Chạy lại trên Windows
 

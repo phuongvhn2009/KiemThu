@@ -83,12 +83,12 @@ Chạy thực tế trên **Chrome 158.0.8127.36 headless**, **.NET SDK 10.0.403*
 | Hạng mục | Lệnh / Cấu hình | Kết quả | Thời gian thực đo | Minh chứng |
 |---|---|---|---|---|
 | **Build & Checks** | `dotnet build` + `Checks/Lab5Checks.csproj -- --require-evidence` | **0 warning, 0 error; PASS** | — | [build.log](evidence/lab6/build.log), [checks.log](evidence/lab6/checks.log) |
-| **Phần A — Smoke** | `--filter "Category=Smoke"` | **4 / 4 PASS** | **6.11s** | [smoke.trx](evidence/lab6/smoke.trx), [ảnh Smoke](../screenshots/lab6-category-smoke.png) |
-| **Phần A — Trừ Slow** | `--filter "Category!=Slow"` | **18 / 18 PASS** | **52.95s** | [not-slow.trx](evidence/lab6/not-slow.trx), [ảnh Category!=Slow](../screenshots/lab6-category-not-slow.png) |
-| **Phần B — Log `[INFO]`/`[ERROR]`** | `PageTitle` (`[INFO]`) + `DynamicLoadingWithoutWait` (`[ERROR]`) | **1 PASS + 1 FAIL cố ý** | 1.91s + 5.12s | [log-pass-fail.log](evidence/lab6/log-pass-fail.log), [ảnh log](../screenshots/lab6-log.png), [ảnh lỗi trang web](evidence/lab6/screenshots/DynamicLoadingWithoutWait.png), [pass-fail-baocao.html](evidence/lab6/pass-fail-baocao.html) |
-| **Phần C — Báo cáo TRX → HTML / Excel / PDF** | `trxlog2html` + `TestSuiteHooks` | **20 / 20 PASS** | **60.10s** | [ketqua.trx](evidence/lab6/ketqua.trx), [ketqua.html](evidence/lab6/ketqua.html), [ảnh trxlog2html](../screenshots/lab6-html-report.png), [ketqua-baocao.html](evidence/lab6/ketqua-baocao.html), [ảnh báo cáo tự động](../screenshots/lab6-report-custom.png), [ketqua-baocao.xlsx](evidence/lab6/ketqua-baocao.xlsx), [ketqua-baocao.pdf](evidence/lab6/ketqua-baocao.pdf) |
-| **Phần D — Tuần tự** | `-- NUnit.NumberOfTestWorkers=0` | **20 / 20 PASS** | **92.88s** | [sequential.trx](evidence/lab6/sequential.trx), [ảnh tuần tự](../screenshots/lab6-sequential.png) |
-| **Phần D — Song song** | `ParallelScope.Fixtures`, `LevelOfParallelism(4)` | **20 / 20 PASS** (100% khớp tuần tự) | **60.67s** (**nhanh hơn 32.21s = 34.7% / 1.53x**) | [parallel.trx](evidence/lab6/parallel.trx), [ảnh song song](../screenshots/lab6-parallel.png) |
+| **Phần A — Smoke** | `--filter "Category=Smoke"` | **4 / 4 PASS** | **6.11s** | [ảnh Smoke](../screenshots/lab6/lab6-category-smoke.png) |
+| **Phần A — Trừ Slow** | `--filter "Category!=Slow"` | **18 / 18 PASS** | **52.95s** | [ảnh Category!=Slow](../screenshots/lab6/lab6-category-not-slow.png) |
+| **Phần B — Log `[INFO]`/`[ERROR]`** | `PageTitle` (`[INFO]`) + `DynamicLoadingWithoutWait` (`[ERROR]`) | **1 PASS + 1 FAIL cố ý** | 1.91s + 5.12s | [ảnh log](../screenshots/lab6/lab6-log.png) |
+| **Phần C — Báo cáo TRX → HTML / Excel / PDF** | `trxlog2html` + `TestSuiteHooks` | **20 / 20 PASS** | **60.10s** | [ảnh trxlog2html](../screenshots/lab6/lab6-html-report.png), [ảnh báo cáo tự động](../screenshots/lab6/lab6-report-custom.png) |
+| **Phần D — Tuần tự** | `-- NUnit.NumberOfTestWorkers=0` | **20 / 20 PASS** | **92.88s** | [ảnh tuần tự](../screenshots/lab6/lab6-sequential.png) |
+| **Phần D — Song song** | `ParallelScope.Fixtures`, `LevelOfParallelism(4)` | **20 / 20 PASS** (100% khớp tuần tự) | **60.67s** (**nhanh hơn 32.21s = 34.7% / 1.53x**) | [ảnh song song](../screenshots/lab6/lab6-parallel.png) |
 
 > **Nhận xét tốc độ song song:** Thời gian song song giảm từ **92.88s xuống 60.67s** (**-34.7%**) và giữ nguyên **20/20 PASS** không phát sinh lỗi tranh chấp tài nguyên. Đường găng hiện là fixture `LoginTests` (12 ca data-driven từ `users.json` chạy tuần tự trong cùng fixture, gồm cả `performance_glitch_user` có độ trễ chủ đích ~5s), trong khi `InventoryTests`, `CartTests` và `LabTests` hoàn tất đồng thời trên các luồng còn lại.
 
