@@ -2,6 +2,7 @@ name: Tests
 
 on:
   push:
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -10,12 +11,13 @@ permissions:
   contents: read
 
 jobs:
-  selenium:
+  saucedemo:
+    name: SauceDemo.Tests (Lab 1-7)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
       TEST_BROWSER: Chrome
-      TEST_ARTIFACTS: ${{ github.workspace }}/TestResults/artifacts
+      TEST_ARTIFACTS: ${{ github.workspace }}/TestResults/saucedemo-artifacts
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -23,9 +25,40 @@ jobs:
           dotnet-version: '10.0.x'
       - run: dotnet restore SauceDemo.Tests/SauceDemo.Tests.csproj
       - run: dotnet build SauceDemo.Tests/SauceDemo.Tests.csproj --no-restore
-      - run: dotnet test SauceDemo.Tests/SauceDemo.Tests.csproj --no-build --logger "trx;LogFileName=tests.trx" --results-directory TestResults
+      - run: dotnet test SauceDemo.Tests/SauceDemo.Tests.csproj --no-build --logger "trx;LogFileName=saucedemo.trx" --results-directory TestResults
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: test-results
+          name: saucedemo-results
           path: TestResults/
+
+  quanlysanbai-ci:
+    name: QuanLySanBai.Tests (Category=CI)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TEST_BROWSER: Chrome
+      TEST_REPORTS_ROOT: ${{ github.workspace }}/reports
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Health check web QuanLySanBai
+        run: |
+          code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 https://quanlysanbai-nhatphuong.xyz/Courts || echo "000")
+          echo "HTTP status: $code"
+          if [ "$code" != "200" ]; then
+            echo "::error::BLOCKED - Web https://quanlysanbai-nhatphuong.xyz/Courts khong truy cap duoc (HTTP $code)"
+            exit 1
+          fi
+      - run: dotnet restore QuanLySanBai.Tests/QuanLySanBai.Tests.csproj
+      - run: dotnet build QuanLySanBai.Tests/QuanLySanBai.Tests.csproj -c Release --no-restore
+      - run: dotnet test QuanLySanBai.Tests/QuanLySanBai.Tests.csproj -c Release --no-build --filter "Category=CI" --logger "trx;LogFileName=quanlysanbai-ci.trx" --results-directory TestResults
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quanlysanbai-ci-results
+          path: |
+            TestResults/
+            reports/
