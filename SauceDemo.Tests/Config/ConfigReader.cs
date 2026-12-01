@@ -19,6 +19,10 @@ public static class ConfigReader
         if (!string.IsNullOrWhiteSpace(envBrowser))
             config.Browser = envBrowser;
 
+        var envDbPath = Environment.GetEnvironmentVariable("TEST_DB_PATH");
+        if (!string.IsNullOrWhiteSpace(envDbPath))
+            config.DatabasePath = envDbPath;
+
         foreach (var url in new[] { config.BaseUrl, config.LabBaseUrl })
         {
             if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps)
@@ -26,11 +30,12 @@ public static class ConfigReader
         }
 
         if (string.IsNullOrWhiteSpace(config.Browser) ||
+            string.IsNullOrWhiteSpace(config.DatabasePath) ||
             config.TimeoutSeconds <= 0 ||
             config.WindowWidth <= 0 ||
             config.WindowHeight <= 0)
         {
-            throw new InvalidDataException("Browser, TimeoutSeconds, WindowWidth va WindowHeight phai hop le.");
+            throw new InvalidDataException("Browser, DatabasePath, TimeoutSeconds, WindowWidth va WindowHeight phai hop le.");
         }
 
         return config;

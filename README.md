@@ -17,8 +17,9 @@ KiemThu/
 │   │   └── TestSuiteHooks.cs         # [SetUpFixture] xuất báo cáo HTML, Excel, PDF sau mỗi lần chạy
 │   ├── Data/
 │   │   ├── LoginCase.cs              # Record dữ liệu đăng nhập
-│   │   ├── UserDataReader.cs         # Đọc danh sách tài khoản từ JSON
-│   │   └── users.json                # 9 bộ dữ liệu đăng nhập (gồm Smoke, Slow và ca biên)
+│   │   ├── CheckoutErrorCase.cs      # Record dữ liệu kiểm tra lỗi Checkout
+│   │   ├── DatabaseTestDataReader.cs # Đọc dữ liệu kiểm thử từ SQLite (thread-safe)
+│   │   └── seed.sql                  # Script tạo bảng & dữ liệu mẫu SQLite (LoginCases, CheckoutErrorCases)
 │   ├── Pages/
 │   │   ├── BasePage.cs               # Lớp nền POM: Driver, Wait, Tim(), Nhap(), ChoUrlKetThuc()
 │   │   ├── LoginPage.cs
@@ -80,5 +81,5 @@ dotnet test SauceDemo.Tests/SauceDemo.Tests.csproj -l "console;verbosity=detaile
 - **Lab 6 ([docs/lab6.md](docs/lab6.md)):** Phân nhóm `[Category]` (`Smoke`, `Login`, `Inventory`, `Checkout`, `Lab`, `Slow`), ghi log vòng đời tập trung ở `BaseTest` qua `Utilities/Log.cs`, tự động xuất báo cáo HTML / Excel / PDF qua `TestSuiteHooks`, và chạy song song an toàn đa luồng (`ParallelScope.Fixtures`, `LevelOfParallelism(4)`).
 - **Lab 7 ([docs/lab7.md](docs/lab7.md)):** Khai thác AI thiết kế & thẩm định bộ test case cho Giỏ hàng & Thanh toán (`CartPage`, `CheckoutPage`, `CartAndCheckoutTests`), debug stack trace và kiểm chứng lỗi AI.
 
-## Nhánh mở rộng — Data-Driven từ Database
-- Nhánh **`feat/database-data-driven`**: thay nguồn dữ liệu JSON bằng cơ sở dữ liệu **SQLite** (`Microsoft.Data.Sqlite.Core` + `Data/seed.sql` + `DatabaseTestDataReader`), hỗ trợ truy vấn dữ liệu đăng nhập và kiểm thử thanh toán trực tiếp từ bảng `LoginCases` và `CheckoutCases`.
+## Nhánh mở rộng — Data-Driven từ Database (`feat/database-data-driven`)
+- Đang sử dụng cơ sở dữ liệu **SQLite** (`Microsoft.Data.Sqlite.Core` + `SQLitePCLRaw.bundle_e_sqlite3`, tự khởi tạo từ `Data/seed.sql`) để cung cấp dữ liệu cho cả `LoginTests` (bảng `LoginCases`) và `CartAndCheckoutTests` (bảng `CheckoutErrorCases`). Xem chi tiết tại [docs/database-data-driven.md](docs/database-data-driven.md).

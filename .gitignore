@@ -8,6 +8,9 @@
 TestResults/
 *.trx
 *.log
+*.db
+*.db-shm
+*.db-wal
 .artifacts/
 artifacts/
 reports/
