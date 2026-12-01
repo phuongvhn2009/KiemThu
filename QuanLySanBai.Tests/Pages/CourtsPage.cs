@@ -60,7 +60,13 @@ public sealed class CourtsPage : BasePage
         if (ngay.HasValue)
             GanNgayBangJs(_filterDate, ngay.Value);
 
+        var oldFilter = Tim(_filterSport);
         Tim(_submitBtn).Click();
+        Wait.Until(d =>
+        {
+            try { var enabled = oldFilter.Enabled; return false; }
+            catch (StaleElementReferenceException) { return true; }
+        });
         ChoTrangSanSang();
         Tim(_filterSport);
         return this;
