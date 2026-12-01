@@ -15,3 +15,7 @@ TestResults/
 artifacts/
 reports/
 output/
+.agents/
+**/appsettings.local.json
+demo-accounts.local.txt
+*.local.txt
