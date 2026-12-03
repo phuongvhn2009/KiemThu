@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using SauceDemo.Tests.Core;
+using SauceDemo.Tests.Data;
 using SauceDemo.Tests.Pages;
 
 namespace SauceDemo.Tests.Tests;
@@ -9,6 +10,12 @@ public class CartAndCheckoutTests : BaseTest
 {
     private const string Backpack = "Sauce Labs Backpack";
     private const string BikeLight = "Sauce Labs Bike Light";
+
+    public static IEnumerable<TestCaseData> DanhSachLoiCheckout() =>
+        DatabaseTestDataReader.LoadCheckoutErrorCases().Select((c, i) =>
+            new TestCaseData(c.FirstName, c.LastName, c.PostalCode, c.ExpectedError)
+                .SetName($"BoTrongThongTin_{i:00}")
+                .SetDescription(c.GhiChu));
 
     [Test, Description("Them hai san pham vao gio, xoa mot san pham va kiem tra gio hang cung badge")]
     public void ThemHaiSanPham_XoaMot_GioVaBadgeDung()
@@ -50,9 +57,7 @@ public class CartAndCheckoutTests : BaseTest
         Assert.That(inventory.Url, Does.EndWith("/inventory.html"));
     }
 
-    [TestCase("", "Doe", "70000", "Error: First Name is required", Description = "Bo trong First Name khi checkout")]
-    [TestCase("John", "", "70000", "Error: Last Name is required", Description = "Bo trong Last Name khi checkout")]
-    [TestCase("John", "Doe", "", "Error: Postal Code is required", Description = "Bo trong Postal Code khi checkout")]
+    [TestCaseSource(nameof(DanhSachLoiCheckout))]
     public void BoTrongThongTin_HienThiLoi(string ten, string ho, string maBuuChinh, string loi)
     {
         var checkout = DangNhapVaThemHaiSanPham()

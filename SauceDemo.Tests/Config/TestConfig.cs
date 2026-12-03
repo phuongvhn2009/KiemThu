@@ -9,4 +9,5 @@ public class TestConfig
     public bool Headless { get; set; }
     public int WindowWidth { get; set; }
     public int WindowHeight { get; set; }
+    public string DatabasePath { get; set; } = "Data/saucedemo_testdata.db";
 }

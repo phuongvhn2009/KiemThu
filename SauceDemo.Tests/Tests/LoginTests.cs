@@ -8,7 +8,7 @@ namespace SauceDemo.Tests.Tests;
 public class LoginTests : BaseTest
 {
     public static IEnumerable<TestCaseData> DanhSachTaiKhoan() =>
-        UserDataReader.LoadAll().Select((u, i) =>
+        DatabaseTestDataReader.LoadLoginCases().Select((u, i) =>
         {
             var nhan = string.IsNullOrEmpty(u.Username) ? "empty" : u.Username;
             var tc = new TestCaseData(u.Username, u.Password, u.ThanhCong, u.GhiChu)
@@ -32,7 +32,7 @@ public class LoginTests : BaseTest
     }
 
     [TestCaseSource(nameof(DanhSachTaiKhoan))]
-    public void DangNhap_TheoDuLieuJson(string username, string password, bool thanhCong, string ghiChu)
+    public void DangNhap_TheoDuLieuDatabase(string username, string password, bool thanhCong, string ghiChu)
     {
         var inventoryPage = LoginPage.DangNhap(username, password);
         Assert.That(inventoryPage.DaHienThi(), Is.EqualTo(thanhCong), ghiChu);

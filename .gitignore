@@ -8,7 +8,14 @@
 TestResults/
 *.trx
 *.log
+*.db
+*.db-shm
+*.db-wal
 .artifacts/
 artifacts/
 reports/
 output/
+.agents/
+**/appsettings.local.json
+demo-accounts.local.txt
+*.local.txt

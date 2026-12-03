@@ -1,84 +1,94 @@
-﻿# SauceDemo.Tests — Kiểm thử tự động (C#, Selenium, NUnit)
+﻿# KiemThu — Framework Kiểm thử Tự động (C#, Selenium, NUnit)
 
-Dự án kiểm thử tự động hoàn chỉnh từ Lab 1 đến Lab 7 cho hệ thống mẫu `https://www.saucedemo.com/` và `https://the-internet.herokuapp.com/`, xây dựng trên **.NET 10**, **NUnit 4.3.2** và **Selenium WebDriver 4.52.0**.
+[![Tests](https://github.com/phuongvhn2009/KiemThu/actions/workflows/tests.yml/badge.svg)](https://github.com/phuongvhn2009/KiemThu/actions/workflows/tests.yml)
 
-## Cấu trúc dự án
+Framework kiểm thử tự động chuẩn Page Object Model (C#, .NET 10, Selenium WebDriver, NUnit, SQLite) cho hệ thống đặt sân thể thao **QuanLySanBai** (`https://quanlysanbai-nhatphuong.xyz/`, 49 ca kiểm thử — Lab 8) và bộ nền tảng **SauceDemo** (24 ca kiểm thử — Lab 1–7), tích hợp báo cáo tự động Excel/HTML/PDF/TRX và GitHub Actions CI.
+
+## Công nghệ sử dụng
+
+- **.NET 10 SDK** & **C#**
+- **NUnit 4.3.2** + **NUnit3TestAdapter 5.0.0** (chạy song song theo Fixture, `[Category]`, `[TestCaseSource]`)
+- **Selenium WebDriver 4.52.0** + **Selenium.Support 4.52.0** (Explicit Wait, đa trình duyệt Chrome / Firefox / Edge, **0 `Thread.Sleep`**)
+- **SQLite** (`Microsoft.Data.Sqlite.Core` 10.0.12) cho Data-Driven Testing (tự khởi tạo từ `Data/seed.sql`, không lưu mật khẩu)
+- **ClosedXML 0.104.2** (xuất báo cáo Excel 6 sheet có thumbnail ảnh & hyperlink tương đối) + báo cáo HTML, PDF tiếng Việt, TRX
+- **GitHub Actions** (`.github/workflows/tests.yml` tự chạy khi `push` / `pull_request` vào `main`)
+
+## Cấu trúc thư mục
 
 ```text
 KiemThu/
-├── SauceDemo.Tests/
-│   ├── Config/
-│   │   ├── appsettings.json          # Cấu hình URL, Browser, Timeout, Headless, WindowSize
-│   │   ├── ConfigReader.cs           # Đọc & kiểm tra hợp lệ cấu hình JSON (+ override TEST_BROWSER)
-│   │   └── TestConfig.cs
-│   ├── Core/
-│   │   ├── BaseTest.cs               # SetUp/TearDown dùng chung, log vòng đời, chụp ảnh khi Failed
-│   │   ├── DriverFactory.cs          # Khởi tạo WebDriver đa trình duyệt (Chrome, Firefox, Edge)
-│   │   └── TestSuiteHooks.cs         # [SetUpFixture] xuất báo cáo HTML, Excel, PDF sau mỗi lần chạy
-│   ├── Data/
-│   │   ├── LoginCase.cs              # Record dữ liệu đăng nhập
-│   │   ├── UserDataReader.cs         # Đọc danh sách tài khoản từ JSON
-│   │   └── users.json                # 9 bộ dữ liệu đăng nhập (gồm Smoke, Slow và ca biên)
-│   ├── Pages/
-│   │   ├── BasePage.cs               # Lớp nền POM: Driver, Wait, Tim(), Nhap(), ChoUrlKetThuc()
-│   │   ├── LoginPage.cs
-│   │   ├── InventoryPage.cs
-│   │   ├── CartPage.cs
-│   │   ├── CheckoutPage.cs
-│   │   └── TheInternetPage.cs
-│   ├── Tests/
-│   │   ├── AssemblyInfo.cs           # Cấu hình chạy song song theo Fixture (LevelOfParallelism = 4)
-│   │   ├── LoginTests.cs             # [Category("Login")], Smoke & Slow (performance_glitch_user)
-│   │   ├── InventoryTests.cs         # [Category("Inventory")]
-│   │   ├── CartAndCheckoutTests.cs   # [Category("Checkout")]
-│   │   ├── DynamicLoadingTests.cs    # [Category("Lab")], [Category("Slow")]
-│   │   └── AlertAndIframeTests.cs    # [Category("Lab")]
-│   ├── Utilities/
-│   │   ├── Log.cs                    # Ghi log có timestamp & thread id
-│   │   ├── ScreenshotHelper.cs       # Chụp ảnh màn hình và đính kèm vào kết quả NUnit
-│   │   ├── TestReportCollector.cs    # Thu thập kết quả thread-safe (ConcurrentBag)
-│   │   ├── HtmlReportWriter.cs       # Xuất báo cáo HTML có bộ lọc PASS/FAIL
-│   │   ├── ExcelReportWriter.cs      # Xuất báo cáo Excel (.xlsx) thuần BCL
-│   │   └── PdfReportWriter.cs        # Xuất báo cáo PDF (.pdf) thuần BCL
-│   └── SauceDemo.Tests.csproj
-├── docs/                             # Báo cáo chi tiết các Lab (lab4.md – lab7.md)
-├── screenshots/                      # Ảnh minh chứng phân nhóm theo lab3/ – lab7/
-├── DOCUMENT/                         # Đề bài gốc & tài liệu Word Lab 1–3
-└── .github/workflows/tests.yml       # GitHub Actions CI
+├── QuanLySanBai.Tests/                  # Lab 8 (Capstone): 49 ca kiểm thử web đặt sân thật
+│   ├── Config/                          # appsettings.json, appsettings.local.example.json, ConfigReader
+│   ├── Core/                            # BaseTest, DriverFactory, AuthRateLimiter, SiteHealthCheck, SessionCookieCache, TestSuiteHooks
+│   ├── Data/                            # seed.sql, DatabaseTestDataReader, TestDataModels (SQLite)
+│   ├── Pages/                           # BasePage, CourtsPage, CourtDetailsPage, RegisterPage, LoginPage, BookingDetailsPage, BookingsPage, ProfilePage, WalletPage, RoleAccessPage
+│   ├── Reporting/                       # TestReportCollector, ExcelReportWriter (6 sheet), HtmlReportWriter, PdfReportWriter
+│   ├── Tests/                           # AssemblyInfo (LevelOfParallelism=2) + 7 fixture (49 ca)
+│   └── Utilities/                       # Log, ScreenshotHelper, HttpProbe, TestMetadataAttribute, VietnamClock
+├── SauceDemo.Tests/                     # Lab 1–7: 24 ca kiểm thử SauceDemo & The-Internet (SQLite)
+├── docs/
+│   ├── lab8.md                          # Báo cáo tổng kết Lab 8 (3 lần chạy, phân loại lỗi, BugReport)
+│   ├── lab8/
+│   │   ├── nghien-cuu.md                # Khảo sát mã nguồn, web thật & bảng locator 1 of 1
+│   │   ├── test-plan.md                 # Test Plan 49 ca & bảng đối chiếu Đề Lab 8
+│   │   └── tham-dinh-ai.md              # 1 trang thẩm định AI (đã nhờ gì, bắt sai chỗ nào)
+│   └── lab4.md – lab7.md                # Tài liệu chi tiết Lab 4–7
+├── screenshots/                         # Ảnh minh chứng theo từng lab (lab3/ – lab8/)
+├── .github/workflows/tests.yml          # CI: SauceDemo.Tests + QuanLySanBai.Tests (Category=CI)
+└── run-tests.ps1                        # Script 1 lệnh: health-check → build → test → báo cáo → mở HTML
 ```
 
 ## Yêu cầu môi trường
-- .NET 10 SDK
-- Google Chrome (hoặc Firefox / Microsoft Edge — Selenium Manager tự quản lý driver)
 
-## Cài đặt và chạy kiểm thử
+- **.NET 10 SDK**
+- **Google Chrome** (hoặc Firefox / Microsoft Edge — Selenium Manager tự tải driver tương ứng)
+
+## Hướng dẫn cài đặt và chạy kiểm thử
+
+### 1. Clone dự án và khôi phục gói
 
 ```powershell
-# Khôi phục gói & build
+git clone https://github.com/phuongvhn2009/KiemThu.git
+cd KiemThu
+dotnet restore QuanLySanBai.Tests/QuanLySanBai.Tests.csproj
 dotnet restore SauceDemo.Tests/SauceDemo.Tests.csproj
-dotnet build SauceDemo.Tests/SauceDemo.Tests.csproj
-
-# Chạy toàn bộ test suite (song song 4 luồng theo Fixture)
-dotnet test SauceDemo.Tests/SauceDemo.Tests.csproj
-
-# Chạy chọn lọc theo Category
-dotnet test SauceDemo.Tests/SauceDemo.Tests.csproj --filter "Category=Smoke"
-dotnet test SauceDemo.Tests/SauceDemo.Tests.csproj --filter "Category!=Slow"
-dotnet test SauceDemo.Tests/SauceDemo.Tests.csproj --filter "Category=Checkout"
-
-# Xuất log chi tiết + file TRX
-dotnet test SauceDemo.Tests/SauceDemo.Tests.csproj -l "console;verbosity=detailed" --logger "trx;LogFileName=ketqua.trx" --results-directory TestResults
 ```
 
-## Tóm tắt nội dung Lab 1 – Lab 7
+### 2. Cấu hình tài khoản cục bộ (cho các ca cần đăng nhập của `QuanLySanBai.Tests`)
 
-- **Lab 1:** Khởi tạo project NUnit + Selenium `SauceDemo.Tests`, mở `https://www.saucedemo.com/`, kiểm tra tiêu đề `"Swag Labs"` và đóng trình duyệt sạch (`Quit` + `Dispose`).
-- **Lab 2:** Kiểm thử đăng nhập thuận/nghịch và kiểm tra danh sách 6 sản phẩm trên trang Inventory.
-- **Lab 3:** Xử lý Explicit Wait trên `dynamic_loading/2`, sắp xếp giá bằng `SelectElement`, xử lý JS Alert/Confirm/Prompt, chuyển ngữ cảnh `iframe` → `DefaultContent()`, và chụp ảnh tự động khi test `Failed`.
-- **Lab 4 ([docs/lab4.md](docs/lab4.md)):** Refactor sang chuẩn Page Object Model (`BasePage`, `LoginPage`, `InventoryPage`, `TheInternetPage`), đảm bảo không rò rỉ `By` trong `Tests/`, không `Assert` trong `Pages/`, không trả `IWebElement`, áp dụng chaining `DangNhap(...).SapXep("lohi").LayDanhSachGia()`.
-- **Lab 5 ([docs/lab5.md](docs/lab5.md)):** Tách tầng `Config/`, `DriverFactory` đa trình duyệt (`Chrome`, `Firefox`, `Edge`), `BaseTest`, `ScreenshotHelper` và Data-Driven Testing với `Data/users.json` + `[TestCaseSource]` (giữ cả `performance_glitch_user` gắn `[Category("Slow")]`).
-- **Lab 6 ([docs/lab6.md](docs/lab6.md)):** Phân nhóm `[Category]` (`Smoke`, `Login`, `Inventory`, `Checkout`, `Lab`, `Slow`), ghi log vòng đời tập trung ở `BaseTest` qua `Utilities/Log.cs`, tự động xuất báo cáo HTML / Excel / PDF qua `TestSuiteHooks`, và chạy song song an toàn đa luồng (`ParallelScope.Fixtures`, `LevelOfParallelism(4)`).
-- **Lab 7 ([docs/lab7.md](docs/lab7.md)):** Khai thác AI thiết kế & thẩm định bộ test case cho Giỏ hàng & Thanh toán (`CartPage`, `CheckoutPage`, `CartAndCheckoutTests`), debug stack trace và kiểm chứng lỗi AI.
+Sao chép file mẫu và điền mật khẩu tài khoản kiểm thử (file `appsettings.local.json` đã được `.gitignore` chặn, không bao giờ commit lên Git):
 
-## Nhánh mở rộng — Data-Driven từ Database
-- Nhánh **`feat/database-data-driven`**: thay nguồn dữ liệu JSON bằng cơ sở dữ liệu **SQLite** (`Microsoft.Data.Sqlite.Core` + `Data/seed.sql` + `DatabaseTestDataReader`), hỗ trợ truy vấn dữ liệu đăng nhập và kiểm thử thanh toán trực tiếp từ bảng `LoginCases` và `CheckoutCases`.
+```powershell
+Copy-Item QuanLySanBai.Tests/Config/appsettings.local.example.json QuanLySanBai.Tests/Config/appsettings.local.json
+```
+
+> Nếu chưa tạo `appsettings.local.json` (hoặc chưa đặt biến môi trường `QLSB_CUSTOMER_PASSWORD`, `QLSB_OWNER_PASSWORD`, `QLSB_ADMIN_PASSWORD`), các ca chỉ đọc (`Category=CI`) vẫn chạy bình thường, còn các ca cần đăng nhập sẽ tự động báo trạng thái **`BLOCKED`**.
+
+### 3. Chạy kiểm thử `QuanLySanBai.Tests` (Lab 8)
+
+```powershell
+# Chạy 1 lệnh đầy đủ (health-check → build → 49 ca → Excel/HTML/PDF/TRX/ZIP → mở HTML)
+.\run-tests.ps1
+
+# Chạy riêng bộ chỉ đọc không cần đăng nhập (16 ca giống CI)
+.\run-tests.ps1 -Filter "Category=CI" -NoOpen
+
+# Chạy trực tiếp bằng dotnet test theo module hoặc Category
+dotnet build QuanLySanBai.Tests/QuanLySanBai.Tests.csproj -c Release
+dotnet test QuanLySanBai.Tests/QuanLySanBai.Tests.csproj -c Release --no-build --filter "Category=CI"
+dotnet test QuanLySanBai.Tests/QuanLySanBai.Tests.csproj -c Release --no-build --filter "Category=Smoke"
+```
+
+### 4. Chạy kiểm thử `SauceDemo.Tests` (Lab 1–7)
+
+```powershell
+dotnet build SauceDemo.Tests/SauceDemo.Tests.csproj -c Release
+dotnet test SauceDemo.Tests/SauceDemo.Tests.csproj -c Release --no-build --logger "trx;LogFileName=ketqua.trx" --results-directory TestResults
+```
+
+## Minh họa kết quả & Báo cáo
+
+- **Báo cáo Lab 8 (49 ca — Excel 6 sheet, HTML lọc trạng thái/module, PDF tiếng Việt, TRX & ảnh minh chứng):** xem chi tiết tại [docs/lab8.md](docs/lab8.md).
+- **Thẩm định AI (1 trang):** [docs/lab8/tham-dinh-ai.md](docs/lab8/tham-dinh-ai.md).
+
+![Báo cáo kiểm thử Lab 8](screenshots/lab8/bao-cao-html.png)
